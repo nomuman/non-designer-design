@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Added a worked before/after example (`examples/before-after/`):
-  a fictional sales-report slide diagnosed by severity and remade,
-  with generated images and the script that makes them.
+- Added worked before/after examples: a fictional sales-report
+  slide (`examples/before-after/`) and a real public-repository UI
+  screen from nomuman/zoonote (`examples/zoonote/`), each diagnosed
+  by severity and remade, with images and generation scripts.
 
 ## 0.2.0 — 2026-12-24
 

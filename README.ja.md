@@ -55,8 +55,9 @@ npx skills add nomuman/non-designer-design
 - 「公開前に120項目チェックリストの関係する分野で確認して、
   確認済み／要修正／未確認に分けて報告して」
 
-実例は [examples/before-after/](examples/before-after/)（画像つきの
-添削・作り直し）と、レビュー報告の形
+実例は [examples/before-after/](examples/before-after/)（スライドの
+添削・作り直し）、[examples/zoonote/](examples/zoonote/)（公開
+リポジトリの実画面の診断と作り直し案）と、レビュー報告の形
 [examples/review-report.md](examples/review-report.md) を参照。
 
 ## 中身

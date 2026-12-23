@@ -62,7 +62,8 @@ Ask your agent things like:
   確認済み／要修正／未確認に分けて報告して」
 
 See [examples/before-after/](examples/before-after/) for a worked
-before/after slide remake with images and diagnosis, and
+before/after slide remake, [examples/zoonote/](examples/zoonote/)
+for a real public-repository UI screen diagnosed and remade, and
 [examples/review-report.md](examples/review-report.md) for the shape
 of a review this skill produces.
 
