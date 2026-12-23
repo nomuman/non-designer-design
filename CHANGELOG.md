@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added a worked before/after example (`examples/before-after/`):
+  a fictional sales-report slide diagnosed by severity and remade,
+  with generated images and the script that makes them.
+
 ## 0.2.0 — 2026-12-24
 
 - Wove in classic sources around the KAWAI backbone, with credit:

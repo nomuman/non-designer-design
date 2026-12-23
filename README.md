@@ -61,8 +61,10 @@ Ask your agent things like:
 - 「公開前に120項目チェックリストの関係する分野で確認して、
   確認済み／要修正／未確認に分けて報告して」
 
-See [examples/review-report.md](examples/review-report.md) for the
-shape of a review this skill produces.
+See [examples/before-after/](examples/before-after/) for a worked
+before/after slide remake with images and diagnosis, and
+[examples/review-report.md](examples/review-report.md) for the shape
+of a review this skill produces.
 
 ## Contents
 
