@@ -23,6 +23,17 @@ fixes the order of work:
    every check as *verified / needs fix / unverified*. Never report
    something as checked that was not opened.
 
+Classic design lenses are woven into the process: proximity /
+alignment / repetition / contrast and Gestalt grouping, signal-to-noise
+and the 3-second glance test, data-ink for charts, affordance /
+signifier / feedback for interactive screens, multimedia-learning
+principles for explanation, and WCAG 2.2 numeric floors for contrast
+and target size. Where the classics disagree — projected slides versus
+documents meant to be read, whitespace versus density — the skill
+picks by medium instead of applying one rule everywhere. See
+[references/principles-map.md](skills/non-designer-design/references/principles-map.md)
+for who each idea comes from and where it is used.
+
 It ships with a **120-item pre-publish checklist across 12 areas**
 (manuscript proofing, information priority, typography, whitespace and
 alignment, colour, photos and icons, diagrams and charts, slides,
@@ -59,10 +70,13 @@ shape of a review this skill produces.
   principles, six steps, symptom → fix table, AI briefing template
 - `skills/non-designer-design/references/checklist-120.md` — the
   120-item checklist in 12 areas
+- `skills/non-designer-design/references/principles-map.md` — source
+  map: which classic each idea comes from, where it is used, and how
+  conflicts between sources are resolved
 
 ## Source and credit
 
-This skill is a summary and re-organisation, for AI agents, of the
+The backbone is a summary and re-organisation, for AI agents, of the
 public writing of **KAWAI** ([@kawai_design](https://x.com/kawai_design)),
 a designer and AI-design instructor:
 
@@ -74,12 +88,23 @@ a designer and AI-design instructor:
 - KAWAI's site: https://kawai-official.pages.dev/
 - Book: 『AIでゼロからデザイン』 (Shōeisha)
 
-The checklist's area structure and checking viewpoints come from that
-work; the wording here is paraphrased and the process layer (order of
-work, numeric defaults, AI briefing format, verified / needs-fix /
-unverified reporting) is this repository's editorial addition. This
-project is not supervised or endorsed by KAWAI. Read the original
-figure and articles alongside it — they are the real thing.
+Around that backbone, classic sources are woven in with credit:
+Robin Williams' four principles, Gestalt grouping, Takahashi &
+Katayama's 『伝わるデザインの基本』, Garr Reynolds' signal-to-noise,
+Nancy Duarte's Big Idea, Edward Tufte's data-ink, Richard Mayer's
+multimedia-learning principles, Don Norman's signifiers and feedback,
+Jakob Nielsen's usability heuristics, and W3C WCAG 2.2. The full map
+is in
+[principles-map.md](skills/non-designer-design/references/principles-map.md).
+
+The checklist's area structure and checking viewpoints come from
+KAWAI's work; the wording here is paraphrased and the process layer
+(order of work, medium modes, numeric defaults, AI briefing format,
+verified / needs-fix / unverified reporting, severity levels, and
+real-thing tests) is this repository's editorial addition. This
+project is not supervised or endorsed by any of the credited authors.
+Read the original figure, articles, and books alongside it — they are
+the real thing.
 
 ## License
 

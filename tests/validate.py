@@ -24,6 +24,15 @@ for needle in ("kawai_design", "2134785925137977670", "未確認"):
     if needle not in skill:
         errors.append(f"SKILL.md is missing required credit/marker: {needle}")
 
+PRINCIPLES = ROOT / "skills/non-designer-design/references/principles-map.md"
+if not PRINCIPLES.exists():
+    errors.append("references/principles-map.md is missing")
+else:
+    principles = PRINCIPLES.read_text(encoding="utf-8")
+    for needle in ("KAWAI", "Robin Williams", "Tufte", "Nielsen", "WCAG"):
+        if needle not in principles:
+            errors.append(f"principles-map.md is missing source: {needle}")
+
 checklist = CHECKLIST.read_text(encoding="utf-8")
 numbers = [int(n) for n in re.findall(r"^- \[ \] (\d{3}) ", checklist, re.M)]
 if numbers != list(range(1, 121)):

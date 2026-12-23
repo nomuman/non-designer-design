@@ -1,6 +1,6 @@
 ---
 name: non-designer-design
-description: "Design slides, documents, SNS images, ads, web pages, and UI that non-designers can make clean and convincing with AI: decide the audience and next action first, structure before decoration, set numeric rules for type, spacing, alignment, and colour roles, then verify the rendered result and the before/after diff with a 120-item checklist across 12 areas. Use when a non-designer asks to make, fix, polish, or review a design, when AI output looks tidy but does not communicate, or before publishing any visual. ノンデザイナーの資料・スライド・SNS画像・Web・UIの作成、添削、公開前チェックに使う。出典はKAWAI（@kawai_design）の公開発信を要約・再構成したもの。"
+description: "Design slides, documents, SNS images, ads, web pages, and UI that non-designers can make clean and convincing with AI: decide the audience, medium, and next action first, structure before decoration, set numeric rules for type, spacing, alignment, and colour roles, diagnose with classic lenses (proximity/alignment/repetition/contrast, Gestalt grouping, signal-to-noise, data-ink, affordance/feedback, accessibility contrast), then verify the rendered result and the before/after diff with a 120-item checklist across 12 areas. Use when a non-designer asks to make, fix, polish, or review a design, when AI output looks tidy but does not communicate, or before publishing any visual. ノンデザイナーの資料・スライド・SNS画像・Web・UIの作成、添削、公開前チェックに使う。KAWAI（@kawai_design）の公開発信を骨格に、デザインの定番原則を編み込んだもの。"
 ---
 
 # non-designer-design — センスではなく、順番と数値と確認で整える
@@ -11,9 +11,14 @@ description: "Design slides, documents, SNS images, ads, web pages, and UI that 
 
 このスキルは、KAWAI（@kawai_design）の公開発信——とくに
 「デザインチェックリスト全集（12分野・120項目）」と、スライド・
-資料作成の記事群——を、AIエージェントがそのまま実行できる手順に
-要約・再構成したものである。原文のコピーではなく、判断の順番と
-確認の型を取り出した編集層つきの蒸留として使う。
+資料作成の記事群——を骨格に、デザインの定番（近接・整列・反復・
+コントラスト、ゲシュタルト、信号対雑音比、データ・インク、
+アフォーダンスとフィードバック、アクセシビリティの数値基準など）を
+編み込み、AIエージェントがそのまま実行できる手順にしたものである。
+原文のコピーではなく、判断の順番と確認の型を取り出した編集層つきの
+蒸留として使う。誰のどの考えをどこで使うか、出典同士がぶつかる所の
+裁き方は [references/principles-map.md](references/principles-map.md)
+にまとめた。
 
 ## 大原則（5つ）
 
@@ -46,7 +51,25 @@ description: "Design slides, documents, SNS images, ads, web pages, and UI that 
 見出しは「調査結果」のような話題名で終わらせず、「何が分かったか」
 まで言い切る。冒頭の一文だけで、誰向けで何の話か分かる状態にする。
 
+媒体は、次のどれかで作り方が変わる。先に1つ選ぶ。兼ねる場合は
+分けて作る（投影用と配布用を1枚で兼ねると、どちらも中途半端になる）。
+
+| 媒体 | 勝ち筋 | 密度の目安 |
+|---|---|---|
+| 見せるスライド（投影して話す） | 3秒で意味が取れる。話す言葉が本体、画面は合図 | 低い。1枚1主張、文字は見出しと要点だけ |
+| 読む資料（配布・判断の記録） | 後から一人で読んで判断できる。根拠と条件が残る | 高くてよい。ただし近接・整列・見出しで走査できること |
+| 一覧で選ばれる画像（SNS・広告） | 一覧の小ささで止まって、続きを開く理由が分かる | 主役1つ＋一文。詳細は開いた先へ |
+| 操作する画面（Web・UI） | 迷わず押せて、押した結果が返り、間違えても戻れる | 仕事の流れ順。状態と次の手が常に見えること |
+| 学習・説明（教材・動画） | 理解の負荷を下げる。余分を除き、言葉と図を近づける | 小分けにし、要点に合図を付ける |
+
 ## 手順2 — 構造を先に作る（見た目は後）
+
+提案・説得の資料では、全体を貫く一文を先に書く。「自分の見方」
+（賛否が言える主張）と「相手にとっての賭け金」（動くと何を得て、
+動かないと何を失うか）を一文にする。話題名や事実の羅列は一文に
+ならない。この一文に効かない材料は、面白くても落とすか付録へ回す。
+構成は「現状」と「理想」を往復させ、最後は相手が次に取る行動で
+閉じる。主人公は作り手ではなく、見る人である。
 
 1. **1枚1主張。** そのページ・画像で一番伝えたいことを一文で書く。
    書けないなら、内容が多すぎるか主張が決まっていない。
@@ -61,6 +84,14 @@ description: "Design slides, documents, SNS images, ads, web pages, and UI that 
    近くに置く。
 5. **専門用語を補う。** 初出の略語は、読者が意味を理解できる言葉を
    添える。根拠の数字・事例は、主張のすぐ近くに置く。
+
+構造の診断には4原則を使う。**近接**（関係のあるものを近づけ、
+ないものを離す）、**整列**（端や中心をそろえて見えない線でつなぐ）、
+**反復**（同じ役割には同じ見た目を繰り返す）、**コントラスト**
+（違うものは、はっきり違って見せる）。人は内容より先に「まとまり」
+を見るので、枠や線を足す前に、余白の近さと見た目の似かよりで
+グループが伝わるかを確認する。反復の土台があるからこそ、1か所の
+例外が主役として効く。
 
 ## 手順3 — 数値ルールを先に決める
 
@@ -81,6 +112,13 @@ description: "Design slides, documents, SNS images, ads, web pages, and UI that 
 同じ色。アクセントは一番伝えたい数字や行動にだけ使い、装飾に
 多用しない。白黒で見ても、増減や正誤が記号と言葉で区別できる
 状態にする（色だけに意味を持たせない）。
+
+読みやすさには数値の最低ラインがある（WCAG 2.2）。
+本文のコントラスト比は **4.5:1以上**、大きな文字（24px以上、
+太字は約19px以上）とUI部品・意味のある図形は **3:1以上**。
+操作対象は最低 **24px四方**、指で押すものは **44px四方**を目安に
+する。色覚の多様性を考え、赤と緑の対比だけで正誤や増減を示さない。
+明暗差を付け、言葉・形・位置でも区別できるようにする。
 
 ## 手順4 — 文字・余白・色・図の直し方
 
@@ -109,6 +147,24 @@ description: "Design slides, documents, SNS images, ads, web pages, and UI that 
 図解とグラフでは、元の数字を正しく表すことが見た目より先。
 棒グラフはゼロから、割合は分母を明記、比較は期間と集計方法をそろえ、
 「増え続けた」と書く期間に下がっている箇所がないか照合する。
+グラフのインクは、できるだけデータそのものに使う。重い格子線、
+3D化、影、飾りのイラストなど、消しても情報が減らないものは消す。
+凡例と図の間を行き来させず、系列名は線や棒のすぐそばに直接書く。
+比べたい系列だけ色を付け、他は灰色に落とす。変化の見え方が
+実際の変化より大きくならないよう、軸と面積の取り方に注意する。
+
+操作する画面では、見た目より「分かる・押せる・返る・戻れる」。
+押せるものは押せると分かる手がかり（枠・色・下線・ラベル）を付け、
+操作と結果の対応が配置から読めるようにする。押した直後に状態が
+返り、処理中・完了・失敗が見えること。間違えたら取り消しや
+やり直しができること。エラーは起きにくくし、起きたら「何が、
+どう直せるか」をその場で言葉で示す。覚えさせず、選択肢と現在地を
+見える場所に置く。
+
+学習・説明・動画では、理解の負荷を下げる。関係ない材料を除き、
+要点には合図（見出し・強調・矢印）を付け、言葉は対応する図の
+すぐそばに置く。読み上げと画面の文字が同じ文をなぞる形は、
+短い要点表示を除いて避ける。内容は小分けにし、順番に進める。
 
 ## 手順5 — AIへの指示の型
 
@@ -145,6 +201,25 @@ AIに作らせる・直させる時は、毎回この形で渡す。
 優先順位は、①事実の誤り（名前・日時・金額・条件）②読めない
 ③次の行動が分からない ④頼んでいない変更 ⑤階層と整列 ⑥仕上げの
 見た目、の順。見た目の polish より先に、事実と可読性を潰す。
+指摘には重さを付ける。**止める**（事実の誤り・読めない・行動
+できない）、**直す**（誤解する・迷う・時間がかかる）、**整える**
+（違和感・不統一）。頻度と影響が大きいものから直し、整える級を
+量産して止める級を残さない。
+
+チェックリストの前に、実物で試す。媒体に合うものを選ぶ。
+
+- **3秒テスト**: 見せるスライドやSNS画像を3秒だけ見せて隠し、
+  何の話で次に何をするか言えるか
+- **縮小・細目テスト**: 一覧サイズまで縮める、目を細める、白黒に
+  する。主役とまとまりが残るか
+- **後ろの席テスト**: 投影資料を離れて見る。図のラベルと結論の
+  数字が読めるか
+- **音読テスト**: 見出しだけ順に音読する。課題から結論までの
+  流れがつながるか
+- **初見タスクテスト**: UIは「申込を完了して」等の仕事を1つ渡し、
+  最初に押す場所と、迷った場所を見る
+- **書き出しテスト**: 渡すファイルそのものを、受け手の環境に
+  近い形で開く
 
 修正後は必ず、修正前と修正後を同じ大きさ・同じ位置で並べ、
 「変えたかった所が変わったか」と「変えたくない所が変わっていないか」
@@ -176,7 +251,30 @@ AIに作らせる・直させる時は、毎回この形で渡す。
   （構成を先に決める、数値化ルール、添削の考え方の出典）
 - KAWAI 公式サイト https://kawai-official.pages.dev/
   書籍『AIでゼロからデザイン』（翔泳社）
+- Robin Williams『ノンデザイナーズ・デザインブック』
+  （近接・整列・反復・コントラスト）
+  https://book.mynavi.jp/nddb/
+- 高橋佑磨・片山なつ『伝わるデザインの基本』
+  （ルールで伝える、視覚の多様性への配慮）
+  https://direct.gihyo.jp/view/item/000000001442?category_page_id=ct147
+- Garr Reynolds『Presentation Zen』（信号対雑音比、余分を消す）
+  https://www.garrreynolds.com/design-tips
+- Nancy Duarte『Slide:ology』『Resonate』（大きな一文、現状と理想）
+  https://www.duarte.com/training/duarte-big-idea/
+- Edward Tufte『The Visual Display of Quantitative Information』
+  （データ・インク比、チャートジャンク）
+- Richard Mayer のマルチメディア学習研究
+  （余分を除く、合図、近接、重複を避ける）
+- Don Norman『誰のためのデザイン？』
+  （手がかり、対応付け、制約、フィードバック）
+- Jakob Nielsen, 10 Usability Heuristics
+  https://www.nngroup.com/articles/ten-usability-heuristics/
+- W3C, Web Content Accessibility Guidelines (WCAG) 2.2
+  https://www.w3.org/TR/WCAG22/
+- 原佑一／@mai_designlabo／@fujikururi の知覚と微調整は、
+  姉妹スキル design-urawaza にまとめた
+  https://github.com/nomuman/design-urawaza
 
-このスキルは上記公開発信の要約と、AIエージェント向けの手順化である。
-KAWAI本人の監修・推奨を受けたものではない。元の図解と記事を
-あわせて読むことを勧める。
+このスキルは上記公開発信・定番の要約と、AIエージェント向けの
+手順化である。各著者の監修・推奨を受けたものではない。元の図解、
+記事、本をあわせて読むことを勧める。
