@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added a text-reduction order: move the conclusion into the
+  heading, remove duplication, convert sentences to numbers/labels/
+  diagrams, drop modifiers, and never cut conditions. Character
+  count alone is not the goal; judge by the 3-second test.
 - Added worked before/after examples: a fictional sales-report
   slide (`examples/before-after/`) and a real public-repository UI
   screen from nomuman/zoonote (`examples/zoonote/`), each diagnosed
