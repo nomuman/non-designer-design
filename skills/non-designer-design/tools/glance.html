@@ -47,6 +47,7 @@ small{color:#475c61}#slide{margin:1em 0;background:white;border:1px solid #ccd8d
 <button id="clear" data-en="Clear and start over" data-ja="画像と答えを消してやり直す"></button>
 </main><script>
 const $=id=>document.getElementById(id);
+let shownInJapanese=false;
 let ja=navigator.language.startsWith('ja'), phase='setup', url='', timer, loading=false, failed=false;
 const prompts={
   setup:['What stays after one glance?', '一枚を隠すと、何が残る？'],
@@ -58,7 +59,11 @@ function draw(){
   document.documentElement.lang=ja?'ja':'en';
   $('lang').textContent=ja?'English':'日本語';
   $('lang').hidden=phase==='show';
-  for(const el of document.querySelectorAll('[data-en]'))el.textContent=ja?el.dataset.ja:el.dataset.en;
+  for(const el of document.querySelectorAll('[data-en]')){
+    const useJapanese=el.closest('#sample')?shownInJapanese:ja;
+    el.textContent=useJapanese?el.dataset.ja:el.dataset.en;
+  }
+  $('sample').lang=shownInJapanese?'ja':'en';
   $('prompt').textContent=prompts[phase][+ja];
   $('slide').hidden=phase!=='show'&&phase!=='result';
   $('image').hidden=!url;
@@ -90,7 +95,7 @@ function hide(){
   clearTimeout(timer);phase='recall';draw();$('memory').focus();
 }
 $('start').onclick=()=>{
-  phase='show';draw();$('hide').focus();
+  shownInJapanese=ja;phase='show';draw();$('hide').focus();
   const seconds=Number($('pace').value);
   if(seconds)timer=setTimeout(hide,seconds*1000);
 };

@@ -14,11 +14,14 @@ test('a reader can commit a recollection before seeing the original again', asyn
       await page.selectOption('#pace','0');
       await page.click('#start');
       assert.ok(await page.isVisible('#slide'));
+      const original=await page.innerText('#sample');
       await page.click('#hide');
+      await page.click('#lang');
       assert.ok(!await page.isVisible('#slide'));
       assert.ok(await page.isDisabled('#reveal'));
       await page.fill('#memory','<b>20</b> / ¥200,000');
       await page.click('#reveal');
+      assert.equal(await page.innerText('#sample'),original);
       assert.equal(await page.textContent('#answer'),'<b>20</b> / ¥200,000');
       assert.equal(await page.locator('#answer b').count(),0);
       assert.ok(await page.isVisible('#slide'));
