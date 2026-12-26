@@ -2,13 +2,20 @@
 
 [日本語](README.ja.md) · [Install](#install) · [Review a screen](examples/zoonote/)
 
-A department head has three seconds to read [this sales slide](examples/before-after/before.png). What decision is on the table, and how much money is at stake?
+Give this summary of a [Japanese sales slide](examples/before-after/before.png) a three-second glance.
+
+> **November sales report**<br>
+> Sales reached ¥12.4 million. We’d like to discuss the budget.
+
+As department head, can you tell what you’re being asked to approve and how much it costs?
 
 <details>
 <summary>Check your answer against the revised slide</summary>
 
-The presenter wants approval for an extra ¥200,000 in advertising.
-The original also transposes two digits in November sales. The fictional source gives ¥14.2 million including tax.
+> **Sales rose 18% year on year. We propose increasing the ad budget.**<br>
+> November sales reached ¥14.2 million including tax. Please approve an extra ¥200,000 for advertising.
+
+The original leaves out the request and swaps two digits in the sales figure. The fictional sales table confirms ¥14.2 million.
 
 [See the revision](examples/before-after/after.png) · [Follow the edits in Japanese](examples/before-after/)
 
@@ -21,6 +28,9 @@ Use this skill to review a slide, document, social post or interface. Give your 
 > The department head needs to decide whether to add ¥200,000 to the ad budget.
 > Put that request in the headline. Keep the brand colour and check the figures against the sales table.
 > Show both slides at the same size and flag anything you couldn't verify.
+
+- **Create** “Make a social graphic for this event. First, ask who should see it and what they should do. Show me the font sizes and spacing before you start.”
+- **Before publishing** “Run the relevant parts of the 120-item checklist. Group your findings under verified, needs a fix and unverified.”
 
 ## Install
 
