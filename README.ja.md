@@ -2,7 +2,7 @@
 
 [English](README.md) · [インストール](#インストール) · [画面の添削例](examples/zoonote/)
 
-[3秒テストをダウンロード](https://github.com/nomuman/non-designer-design/raw/refs/heads/master/skills/non-designer-design/tools/glance.html)してブラウザで開くと、見本や自分の画像を隠し、初見の人が覚えていたことを元の一枚と見比べられます。画像も回答も外部に送りません。
+[3秒テストをダウンロード](https://github.com/nomuman/non-designer-design/raw/refs/heads/master/skills/non-designer-design/tools/glance.html)してブラウザで開くと、見本や自分の画像を隠し、初見の人が覚えていたことを元の一枚と見比べられます。画像も回答も外部に送りません。相手にしてほしいことを先に書いたら、「答えを伏せて渡す」。相手が自分で計測を始め、答えたあとで初めて二人の言葉が並びます。
 
 部門長になったつもりで、[この売上報告](examples/before-after/before.png)を3秒だけ見てください。何に、いくら使うか、決められそうですか。
 
