@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md) · [Install](#install) · [Review a screen](examples/zoonote/)
 
-[Download the three-second test](https://github.com/nomuman/non-designer-design/raw/refs/heads/master/skills/non-designer-design/tools/glance.html) and open it locally. Try the sample, then have a fresh reader look at your own slide. The slide disappears until they write what they remember. No account, uploads or score.
+[Download the three-second test](https://github.com/nomuman/non-designer-design/raw/refs/heads/master/skills/non-designer-design/tools/glance.html) and open it locally. Try the sample, then have a fresh reader look at your own slide. The slide disappears until they write what they remember. No account, uploads or score. Before handing over the screen you can write what you want the reader to do. They start the timer. Your intention and their words appear together only after they answer.
 
 Give this summary of a [Japanese sales slide](examples/before-after/before.png) a three-second glance.
 
