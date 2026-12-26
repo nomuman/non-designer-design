@@ -2,6 +2,8 @@
 
 [English](README.md) · [インストール](#インストール) · [画面の添削例](examples/zoonote/)
 
+[3秒テストをダウンロード](https://github.com/nomuman/non-designer-design/raw/refs/heads/master/skills/non-designer-design/tools/glance.html)してブラウザで開くと、見本や自分の画像を隠し、初見の人が覚えていたことを元の一枚と見比べられます。画像も回答も外部に送りません。
+
 部門長になったつもりで、[この売上報告](examples/before-after/before.png)を3秒だけ見てください。何に、いくら使うか、決められそうですか。
 
 <details>

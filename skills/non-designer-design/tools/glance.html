@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>After a glance · 3秒後の一枚</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#202c31;font:17px/1.55 system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:4vh 5vw 2rem}h1{font-size:clamp(25px,5vw,42px);letter-spacing:-.04em;line-height:1.23;margin:.6em 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#19564e;font-weight:720}
+button,input,select,textarea{font:inherit;max-width:100%;min-height:46px}button,select{border-radius:7px;border:1px solid #73908b;background:white;color:inherit;padding:.5rem .85rem;cursor:pointer}
+button.primary{background:#175549;color:white}button:disabled{opacity:.54;cursor:default}button:hover:enabled{box-shadow:0 0 0 2px #659289}
+label{display:block;margin:1em 0 .4em}input{display:block;width:100%;padding:.4rem 0}p{margin:.7em 0}
+textarea{width:100%;padding:.8em;border:1px solid #78938f;border-radius:6px;resize:vertical}
+small{color:#475c61}#slide{margin:1em 0;background:white;border:1px solid #ccd8d5}
+#image{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain}
+#sample{padding:7%}#sample strong{font-size:clamp(20px,4vw,38px);line-height:1.25;display:block}
+#amount{color:#1a4a9e;font-size:clamp(32px,8vw,70px);line-height:1.4;font-weight:bold}
+#ask{border-top:1px solid #a8b4c4;padding-top:1em}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #d17638;padding:.2em 1em;margin:0}
+#clear{margin-top:1.2em}#error{color:#922d0c}[hidden]{display:none!important}
+</style></head><body><main>
+<header><span>01 / AFTER A GLANCE</span><button id="lang">日本語</button></header>
+<h1 id="prompt" tabindex="-1"></h1>
+<section id="setup">
+<p data-en="Hand the screen to someone who hasn’t seen your slide. Use the sample or pick an image. Nothing is uploaded or saved." data-ja="初めて見る人に画面を渡してください。見本でも、手元の画像でも試せます。送信も保存もしません。"></p>
+<label for="file" data-en="Your slide (optional, PNG / JPEG / WebP)" data-ja="自分のスライド（任意、PNG / JPEG / WebP）"></label>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+<p id="error" role="alert"></p>
+<label for="pace" data-en="Viewing time" data-ja="見せる時間"></label>
+<select id="pace"><option value="3" data-en="3 seconds" data-ja="3秒"></option><option value="8" data-en="8 seconds" data-ja="8秒"></option><option value="0" data-en="Until I hide it" data-ja="自分で隠すまで"></option></select>
+<button class="primary" id="start"></button>
+</section>
+<section id="slide" hidden><img id="image" alt="" hidden><div id="sample">
+<strong data-en="November sales · up 18%" data-ja="11月の売上は前年比18%増"></strong>
+<div id="amount" data-en="¥14,200,000" data-ja="1,420万円"></div>
+<p id="ask" data-en="Can we spend an extra ¥200,000 on ads next month?" data-ja="来月の広告費を20万円増やしてもいいですか？"></p>
+</div></section>
+<button id="hide" hidden data-en="Hide now" data-ja="いま隠す"></button>
+<section id="recall" hidden>
+<label for="memory" data-en="What would you do next? Include what you remember. “I don’t know” is a useful answer." data-ja="次に何をしますか？ 覚えていることも書いてください。「分からない」も大事な答えです。"></label>
+<textarea id="memory" rows="3" autocomplete="off"></textarea>
+<button class="primary" id="reveal" data-en="Compare with the original" data-ja="元の一枚と比べる"></button>
+</section>
+<section id="result" hidden><blockquote id="answer"></blockquote>
+<p data-en="Which detail survived? Which action got lost? Change just one thing and ask a new reader." data-ja="何が残り、何が伝わらなかった？　一か所だけ直して、別の人に見せてみてください。"></p>
+<small data-en="One reader’s recollection, not a quality score." data-ja="これは一人の記憶です。作品の点数には換算しません。"></small></section>
+<button id="clear" data-en="Clear and start over" data-ja="画像と答えを消してやり直す"></button>
+</main><script>
+const $=id=>document.getElementById(id);
+let shownInJapanese=false;
+let ja=navigator.language.startsWith('ja'), phase='setup', url='', timer, loading=false, failed=false;
+const prompts={
+  setup:['What stays after one glance?', '一枚を隠すと、何が残る？'],
+  show:['Take a look.', '一枚、見てください。'],
+  recall:['The slide is gone.', 'いま見た一枚を思い出して。'],
+  result:['What you remembered', 'あなたに残ったこと']
+};
+function draw(){
+  document.documentElement.lang=ja?'ja':'en';
+  $('lang').textContent=ja?'English':'日本語';
+  $('lang').hidden=phase==='show';
+  for(const el of document.querySelectorAll('[data-en]')){
+    const useJapanese=el.closest('#sample')?shownInJapanese:ja;
+    el.textContent=useJapanese?el.dataset.ja:el.dataset.en;
+  }
+  $('sample').lang=shownInJapanese?'ja':'en';
+  $('prompt').textContent=prompts[phase][+ja];
+  $('slide').hidden=phase!=='show'&&phase!=='result';
+  $('image').hidden=!url;
+  $('sample').hidden=!!url;
+  $('hide').hidden=phase!=='show';
+  for(const id of ['setup','recall','result'])$(id).hidden=phase!==id;
+  $('start').disabled=loading||failed;
+  $('start').textContent=url?(ja?'画像を見る':'Show image'):(ja?'見本を見る':'Try sample');
+  $('error').textContent=failed?(ja?'画像を開けません。別の画像を選ぶか、やり直してください。':'Cannot open image. Pick another or start over.'):'';
+  $('reveal').disabled=!$('memory').value.trim();
+}
+function resetImage(){
+  $('image').removeAttribute('src');
+  if(url)URL.revokeObjectURL(url);
+  url=''; loading=failed=false;
+}
+$('file').onchange=async()=>{
+  resetImage();
+  const file=$('file').files[0];
+  if(!file)return draw();
+  if(!['image/jpeg','image/webp','image/png'].includes(file.type)){failed=true;return draw()}
+  const current=url=URL.createObjectURL(file);
+  loading=true;draw();$('image').src=current;
+  try{await $('image').decode()}catch{if(url===current)failed=true}
+  if(url===current){loading=false;draw()}
+};
+function hide(){
+  if(phase!=='show')return;
+  clearTimeout(timer);phase='recall';draw();$('memory').focus();
+}
+$('start').onclick=()=>{
+  shownInJapanese=ja;phase='show';draw();$('hide').focus();
+  const seconds=Number($('pace').value);
+  if(seconds)timer=setTimeout(hide,seconds*1000);
+};
+$('hide').onclick=hide;
+$('memory').oninput=()=>{$('reveal').disabled=!$('memory').value.trim()};
+$('reveal').onclick=()=>{
+  $('answer').textContent=$('memory').value;
+  phase='result';draw();$('prompt').focus();
+};
+$('clear').onclick=()=>{
+  clearTimeout(timer);resetImage();$('memory').value=$('file').value=$('answer').textContent='';
+  phase='setup';draw();$('prompt').focus();
+};
+$('lang').onclick=()=>{ja=!ja;draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+draw();
+</script></body></html>
