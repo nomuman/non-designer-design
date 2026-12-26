@@ -1,44 +1,26 @@
 # non-designer-design
 
-An agent skill for people who are not designers — and for the AI agents
-working with them — to make slides, documents, SNS images, ads, web
-pages, and UI that actually communicate.
+[日本語](README.ja.md) · [Install](#install) · [Review a screen](examples/zoonote/)
 
-The core idea: designs by non-designers rarely fail for lack of taste.
-They fail because the audience and next action were never decided,
-because everything shouts at the same volume, and because each AI
-revision quietly changes parts nobody asked to change. This skill
-fixes the order of work:
+A department head has three seconds to read [this sales slide](examples/before-after/before.png). What decision is on the table, and how much money is at stake?
 
-1. **Decide the job first** — who sees it, at what size, and what they
-   should do next. No colours or fonts before that.
-2. **Structure before decoration** — one claim per page, a designed
-   reading order, grouping by relationship, no duplicated messages.
-3. **Replace taste with numbers** — a small rule table for spacing,
-   type sizes, alignment axes, and colour roles, reused on every page.
-4. **Brief AI with change / keep / done** — what to change, what must
-   not move, and what counts as finished. Never just "make it nicer".
-5. **Verify the real thing** — export at the actual size and format,
-   compare before/after at the same size and position, and classify
-   every check as *verified / needs fix / unverified*. Never report
-   something as checked that was not opened.
+<details>
+<summary>Check your answer against the revised slide</summary>
 
-Classic design lenses are woven into the process: proximity /
-alignment / repetition / contrast and Gestalt grouping, signal-to-noise
-and the 3-second glance test, data-ink for charts, affordance /
-signifier / feedback for interactive screens, multimedia-learning
-principles for explanation, and WCAG 2.2 numeric floors for contrast
-and target size. Where the classics disagree — projected slides versus
-documents meant to be read, whitespace versus density — the skill
-picks by medium instead of applying one rule everywhere. See
-[references/principles-map.md](skills/non-designer-design/references/principles-map.md)
-for who each idea comes from and where it is used.
+The presenter wants approval for an extra ¥200,000 in advertising.
+The original also transposes two digits in November sales. The fictional source gives ¥14.2 million including tax.
 
-It ships with a **120-item pre-publish checklist across 12 areas**
-(manuscript proofing, information priority, typography, whitespace and
-alignment, colour, photos and icons, diagrams and charts, slides,
-SNS images and ads, web and UI, export, and before/after comparison)
-that an agent can run item by item.
+[See the revision](examples/before-after/after.png) · [Follow the edits in Japanese](examples/before-after/)
+
+The corrected slide makes the request clear. The case for spending that amount still needs supporting evidence.
+
+</details>
+
+Use this skill to review a slide, document, social post or interface. Give your agent the original and a brief like this one.
+
+> The department head needs to decide whether to add ¥200,000 to the ad budget.
+> Put that request in the headline. Keep the brand colour and check the figures against the sales table.
+> Show both slides at the same size and flag anything you couldn't verify.
 
 ## Install
 
@@ -50,24 +32,9 @@ Or copy `skills/non-designer-design/` into your agent's skills
 directory (Claude Code, Codex, and other Agent Skills compatible
 tools).
 
-## Usage
-
-Ask your agent things like:
-
-- 「このスライド、非デザイナー向けデザインの手順で添削して」
-  (Review this slide using the non-designer design process)
-- "Make an SNS image for this event. Decide the audience and next
-  action first, then show me the numeric rules before generating."
-- 「公開前に120項目チェックリストの関係する分野で確認して、
-  確認済み／要修正／未確認に分けて報告して」
-
-See [examples/before-after/](examples/before-after/) for a worked
-before/after slide remake, [examples/zoonote/](examples/zoonote/)
-for a real public-repository UI screen diagnosed and remade, and
-[examples/review-report.md](examples/review-report.md) for the shape
-of a review this skill produces.
-
 ## Contents
+
+[Example review](examples/review-report.md)
 
 - `skills/non-designer-design/SKILL.md` — the process: five
   principles, six steps, symptom → fix table, AI briefing template
