@@ -50,12 +50,24 @@ test('the reader starts the clock and sees the author’s request only after rec
     page.setDefaultTimeout(3500);
     await page.goto(pathToFileURL(resolve(__dirname,'../skills/non-designer-design/tools/glance.html')).href);
     await page.click('summary');
+    for (const [pace, description] of [['0', locale==='ja' ? /いま隠す/ : /Hide now/], ['8', /8/]]) {
+      await page.selectOption('#pace',pace);
+      await page.fill('#intent','Author');
+      await page.click('#start');
+      assert.match(await page.innerText('#timing'),description);
+      assert.equal(await page.getAttribute('#ready','aria-describedby'),'timing');
+      assert.ok(!(await page.innerText('body')).includes('Author'));
+      await page.click('#clear');
+      await page.click('summary');
+    }
+    await page.selectOption('#pace','3');
     const goal='<b>Approve ¥200,000</b>';
     await page.fill('#intent',goal);
     await page.locator('#start').press('Enter');
     assert.ok(await page.isVisible('#handoff'));
     assert.ok(!await page.isVisible('#slide'));
     await page.click('#lang');
+    assert.match(await page.innerText('#timing'),locale==='ja' ? /3 seconds/ : /3秒/);
     await page.locator('#ready').press('Enter');
     assert.ok(await page.isVisible('#slide'));
     await page.click('#hide');

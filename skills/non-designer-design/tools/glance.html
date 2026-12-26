@@ -37,7 +37,8 @@ small{color:#475c61}#slide{margin:1em 0;background:white;border:1px solid #ccd8d
 </section>
 <section id="handoff" hidden>
 <p data-en="Hand the screen to a fresh reader. They can start when ready." data-ja="初めて見る人に画面を渡してください。相手のタイミングで始められます。"></p>
-<button id="ready" class="primary" data-en="Show me the slide" data-ja="一枚を見る"></button>
+<p id="timing"></p>
+<button id="ready" aria-describedby="timing" class="primary" data-en="Show me the slide" data-ja="一枚を見る"></button>
 </section>
 <section id="slide" hidden><img id="image" alt="" hidden><div id="sample">
 <strong data-en="November sales · up 18%" data-ja="11月の売上は前年比18%増"></strong>
@@ -79,6 +80,10 @@ function draw(){
     const useJapanese=el.closest('#sample')?shownInJapanese:ja;
     el.textContent=useJapanese?el.dataset.ja:el.dataset.en;
   }
+  const seconds=Number($('pace').value);
+  $('timing').textContent=seconds
+    ? (ja?seconds+'秒後に自動で隠れます。':'The slide will disappear after '+seconds+' seconds.')
+    : (ja?'見終えたら「いま隠す」を押してください。':'Press “Hide now” when you’re done.');
   $('sample').lang=shownInJapanese?'ja':'en';
   $('prompt').textContent=prompts[phase][+ja];
   $('slide').hidden=phase!=='show'&&phase!=='result';
